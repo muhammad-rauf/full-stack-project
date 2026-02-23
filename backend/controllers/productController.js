@@ -1,7 +1,14 @@
 import Product from "../models/productModel.js";
+import ApiFeatures from "../utils/apiFeatures.js";
 
 export const createProductController = async (req, res) => {
     try {
+        // req.user.body = req.user.id
+        // console.log(req.user.id);
+        // console.log(req.body.user);
+        req.body.user = req.user.id
+        
+        
         const product = await Product.create(req.body);
         if (!product) {
             return res.status(404).json({
@@ -23,7 +30,8 @@ export const createProductController = async (req, res) => {
 
 export const getProductsController = async (req, res) => {
     try {
-        const products = await Product.find();
+        const apiFunctionality = new ApiFeatures(Product.find(),req.query).search().filter().pagination()
+        const products = await apiFunctionality.query;
         if (!products) {
             return res.status(400).json({
                 success: false,
@@ -118,3 +126,4 @@ export const productDetailsController = async (req, res) => {
         })
     }
 }
+
